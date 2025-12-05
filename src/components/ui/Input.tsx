@@ -1,11 +1,20 @@
+import type { ChangeEvent } from "react";
+
+interface InputProps {
+  value: string;
+  onChange: (e: ChangeEvent<HTMLInputElement>) => void;
+  placeholder?: string;
+  className?: string;
+}
+
 export default function Input({
   value,
   onChange,
   placeholder = "",
   className = "",
-}) {
+}: InputProps) {
   return (
-    <Input
+    <input
       type="text"
       value={value}
       onChange={onChange}

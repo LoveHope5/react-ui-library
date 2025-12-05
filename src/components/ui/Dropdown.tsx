@@ -1,9 +1,24 @@
 import { useState } from "react";
-export default function Dropdown({ options = [], onSelect, className = "" }) {
-  const [isOpen, setIsOpen] = useState(false);
-  const [selectedOption, setSelectedOption] = useState(null);
 
-  const handleSelect = (option) => {
+interface Option {
+  label: string;
+  value: string;
+}
+
+interface DropdownProps {
+  options: Option[];
+  onSelect: (option: Option) => void;
+  className?: string;
+}
+export default function Dropdown({
+  options = [],
+  onSelect,
+  className = "",
+}: DropdownProps) {
+  const [isOpen, setIsOpen] = useState(false);
+  const [selectedOption, setSelectedOption] = useState<Option | null>(null);
+
+  const handleSelect = (option: Option) => {
     setSelectedOption(option);
     onSelect(option);
     setIsOpen(false);
