@@ -5,4 +5,6 @@ export interface PaginationProps {
   className?: string;
   currentPage: number;
   onPageChange: (page: number) => void;
+  onItemsPerPageChange?: (size: number) => void;
+  itemsPerPageOptions?: number[];
 }
